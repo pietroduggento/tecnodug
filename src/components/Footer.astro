@@ -1,0 +1,19 @@
+---
+import { SITE, url } from "../config";
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container foot">
+    <p class="meta">© {year} {SITE.name} · articoli generati dai video del canale</p>
+    <p class="meta">
+      <a href={url("rss.xml")}>RSS</a> · <a href={SITE.youtubeUrl} target="_blank" rel="noopener">YouTube</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--border); margin-top: 5rem; padding: 2rem 0; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  p { margin: 0; }
+</style>

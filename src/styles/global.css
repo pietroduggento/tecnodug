@@ -1,0 +1,104 @@
+/* ===== TecnoDug · tema dark con accenti ciano/blu elettrico ===== */
+:root {
+  --bg: #07090d;
+  --bg-elev: #0d1117;
+  --bg-card: #10151d;
+  --border: #1c2430;
+  --border-hover: #22d3ee;
+  --text: #e6edf3;
+  --text-dim: #8b98a9;
+  --accent: #22d3ee;        /* ciano neon */
+  --accent-2: #3b82f6;      /* blu elettrico */
+  --accent-glow: rgba(34, 211, 238, 0.25);
+  --radius: 12px;
+  --maxw: 1180px;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(700px 400px at -10% 10%, rgba(34, 211, 238, 0.08), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code, kbd, pre, .mono { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 2.5rem, var(--maxw)); margin-inline: auto; }
+
+/* Etichette monospace (categoria, data, durata) */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.06);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim); }
+
+/* Card con bordo sottile ed effetto hover fluido */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: 0 10px 30px -10px var(--accent-glow), 0 0 0 1px var(--accent-glow);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; font-size: 0.95rem;
+  padding: 0.7rem 1.2rem; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #031018;
+  transition: filter 0.2s, transform 0.2s;
+}
+.btn:hover { filter: brightness(1.1); transform: translateY(-1px); text-decoration: none; }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--accent); }
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem; font-weight: 500;
+  color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em;
+  margin: 3rem 0 1.25rem;
+}
+.section-title::before { content: "// "; color: var(--accent); }
+
+/* Embed YouTube responsive 16:9 */
+.video-embed {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); background: #000;
+}
+.video-embed iframe, .video-embed button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

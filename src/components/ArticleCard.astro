@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { url, slugify } from "../config";
+
+interface Props { post: CollectionEntry<"articoli"> }
+const { post } = Astro.props;
+const { title, description, date, youtubeId, category, tags } = post.data;
+const dateStr = date.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
+// Testo usato dalla ricerca lato client
+const searchText = [title, description, category, ...tags].join(" ").toLowerCase();
+---
+
+<article class="card post" data-category={slugify(category)} data-search={searchText}>
+  <a href={url(`articoli/${post.id}/`)} class="post-link">
+    <div class="thumb">
+      <img
+        src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`}
+        alt=""
+        width="480" height="360"
+        loading="lazy" decoding="async"
+      />
+      <span class="play" aria-hidden="true">▶</span>
+    </div>
+    <div class="body">
+      <div class="top">
+        <span class="tag">{category}</span>
+        <time class="meta" datetime={date.toISOString()}>{dateStr}</time>
+      </div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .post-link { display: flex; flex-direction: column; height: 100%; color: inherit; }
+  .post-link:hover { text-decoration: none; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, opacity 0.3s; opacity: 0.9; }
+  .post:hover .thumb img { transform: scale(1.04); opacity: 1; }
+  .play {
+    position: absolute; right: 0.75rem; bottom: 0.75rem;
+    width: 2.2rem; height: 2.2rem; display: grid; place-items: center;
+    font-size: 0.8rem; color: #031018; background: var(--accent); border-radius: 50%;
+    box-shadow: 0 0 16px var(--accent-glow);
+    opacity: 0; transform: translateY(6px); transition: all 0.25s ease;
+  }
+  .post:hover .play { opacity: 1; transform: none; }
+  .body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  h3 { margin: 0.2rem 0 0; font-size: 1.08rem; line-height: 1.35; }
+  p {
+    margin: 0; color: var(--text-dim); font-size: 0.92rem; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+</style>

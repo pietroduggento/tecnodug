@@ -1,0 +1,43 @@
+---
+// Embed "leggero": mostra solo la miniatura e carica il player YouTube al click.
+// Risparmia ~1 MB di JavaScript al caricamento della pagina.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+
+<div class="video-embed" data-yt={id} data-title={title}>
+  <button type="button" class="yt-facade" aria-label={`Guarda il video: ${title}`}>
+    <img
+      src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+      onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`}
+      alt="" width="1280" height="720" fetchpriority="high"
+    />
+    <span class="yt-play" aria-hidden="true">
+      <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z" fill="#22d3ee"/><path d="M45 24 27 14v20" fill="#031018"/></svg>
+    </span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-yt]").forEach((el) => {
+    el.querySelector("button")?.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title ?? "Video YouTube";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      el.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .yt-facade { cursor: pointer; padding: 0; background: #000; }
+  .yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; transition: opacity 0.3s; }
+  .yt-facade:hover img { opacity: 1; }
+  .yt-play {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.55)); transition: transform 0.2s;
+  }
+  .yt-facade:hover .yt-play { transform: scale(1.08); }
+</style>

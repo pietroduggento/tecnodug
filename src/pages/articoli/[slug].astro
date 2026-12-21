@@ -1,0 +1,141 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import YouTubeEmbed from "../../components/YouTubeEmbed.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getPosts } from "../../lib/posts";
+import { SITE, url, slugify } from "../../config";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+
+const { post, posts } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, description, date, youtubeId, category, tags, summary, keySteps } = post.data;
+const thumb = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+const words = (post.body ?? "").split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const related = posts.filter((p) => p.id !== post.id && p.data.category === category).slice(0, 3);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  image: thumb,
+  author: { "@type": "Organization", name: SITE.name, url: SITE.youtubeUrl },
+  publisher: { "@type": "Organization", name: SITE.name },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  video: {
+    "@type": "VideoObject",
+    name: title,
+    description,
+    thumbnailUrl: thumb,
+    uploadDate: date.toISOString(),
+    embedUrl: `https://www.youtube.com/embed/${youtubeId}`,
+  },
+};
+---
+
+<BaseLayout title={title} description={description} image={thumb} type="article" publishedTime={date} jsonLd={jsonLd}>
+  <article class="container">
+    <header class="head">
+      <a class="tag" href={url(`articoli/?cat=${slugify(category)}`)}>{category}</a>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{date.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}</time>
+        · {minutes} min di lettura
+      </p>
+    </header>
+
+    <YouTubeEmbed id={youtubeId} title={title} />
+
+    <div class="layout">
+      <aside class="side">
+        <div class="sticky"><TableOfContents headings={headings} /></div>
+      </aside>
+
+      <div class="main">
+        {summary.length > 0 && (
+          <section class="box">
+            <p class="box-title mono">TL;DR · riassunto</p>
+            <ul>{summary.map((s) => <li>{s}</li>)}</ul>
+          </section>
+        )}
+
+        {keySteps.length > 0 && (
+          <section class="box steps">
+            <p class="box-title mono">Passaggi chiave</p>
+            <ol>{keySteps.map((s) => <li>{s}</li>)}</ol>
+          </section>
+        )}
+
+        <div class="prose"><Content /></div>
+
+        {tags.length > 0 && (
+          <p class="tags">{tags.map((t) => <span class="mono">#{t}</span>)}</p>
+        )}
+
+        <div class="cta card">
+          <p>Preferisci guardarlo? Il video completo è sul canale.</p>
+          <a class="btn" href={`https://www.youtube.com/watch?v=${youtubeId}`} target="_blank" rel="noopener">Guarda su YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section>
+        <h2 class="section-title">Altri articoli in {category}</h2>
+        <div class="related">{related.map((p) => <ArticleCard post={p} />)}</div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .head { max-width: 860px; margin: 3rem 0 2rem; }
+  h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0.9rem 0 0.7rem; }
+  .head .meta { margin: 0; }
+  .head .tag:hover { text-decoration: none; background: rgba(34, 211, 238, 0.15); }
+
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; margin-top: 2.5rem; }
+  .sticky { position: sticky; top: 88px; }
+  .main { max-width: 760px; }
+
+  .box { border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); background: var(--bg-elev); padding: 1.1rem 1.4rem; margin-bottom: 1.25rem; }
+  .box.steps { border-left-color: var(--accent-2); }
+  .box-title { margin: 0 0 0.5rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .steps .box-title { color: var(--accent-2); }
+  .box ul, .box ol { margin: 0; padding-left: 1.2rem; }
+  .box li { margin: 0.3rem 0; }
+  .steps ol { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; display: flex; gap: 0.75rem; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-mono); color: var(--accent-2); font-size: 0.85rem; padding-top: 0.15rem; }
+
+  .prose :global(h2) { font-size: 1.6rem; letter-spacing: -0.01em; margin: 2.6rem 0 0.8rem; padding-top: 0.5rem; }
+  .prose :global(h3) { font-size: 1.2rem; margin: 2rem 0 0.6rem; }
+  .prose :global(p), .prose :global(li) { color: #c9d4df; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(code) { background: #151c26; border: 1px solid var(--border); border-radius: 5px; padding: 0.1em 0.4em; font-size: 0.88em; color: var(--accent); }
+  .prose :global(pre) { background: #0b0f15 !important; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.88rem; }
+  .prose :global(pre code) { background: none; border: 0; padding: 0; color: inherit; }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding: 0.2rem 1.2rem; border-left: 3px solid var(--accent); color: var(--text-dim); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; display: block; overflow-x: auto; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--border); padding: 0.55rem 0.8rem; text-align: left; }
+  .prose :global(th) { background: var(--bg-elev); font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; color: var(--accent); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; color: var(--text-dim); font-size: 0.85rem; margin-top: 2rem; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.3rem 1.5rem; margin-top: 2rem; }
+  .cta:hover { transform: none; }
+  .cta p { margin: 0; }
+  .related { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 1.5rem; }
+    .sticky { position: static; }
+  }
+</style>

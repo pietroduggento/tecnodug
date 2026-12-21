@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { url } from "../config";
+---
+
+<BaseLayout title="Pagina non trovata">
+  <section class="container nf">
+    <p class="mono code">error 404</p>
+    <h1>Questa pagina non esiste.</h1>
+    <a class="btn" href={url("")}>Torna alla home</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { text-align: center; padding: 6rem 0; }
+  .code { color: var(--accent); }
+  h1 { margin: 0.5rem 0 2rem; }
+</style>
