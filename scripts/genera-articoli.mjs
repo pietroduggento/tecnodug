@@ -5,14 +5,14 @@
  *
  * Gira dentro GitHub Actions, a costo zero:
  *  - il feed RSS di YouTube è pubblico e non richiede chiavi;
- *  - l'AI di default è GitHub Models, gratuito con il GITHUB_TOKEN del workflow.
- *    In alternativa puoi usare il piano gratuito di Google Gemini (vedi README).
+ *  - l'AI di default è il piano gratuito di Google Gemini (secret AI_API_KEY, vedi README);
+ *    funziona qualunque endpoint compatibile OpenAI impostando AI_ENDPOINT e AI_MODEL.
  *
  * Variabili d'ambiente:
  *  YT_CHANNEL_ID          ID del canale (default: TecnoDug, UCllKzIpl0jqRaHsGZFwX77Q)
  *  AI_ENDPOINT            endpoint compatibile OpenAI /chat/completions
  *  AI_MODEL               nome del modello
- *  AI_API_KEY | GITHUB_TOKEN  chiave per l'endpoint
+ *  AI_API_KEY             chiave per l'endpoint (Gemini: da aistudio.google.com)
  *  MAX_ARTICOLI_PER_RUN   quanti video elaborare per esecuzione (default 2)
  *  MAX_TRANSCRIPT_CHARS   lunghezza massima della trascrizione inviata (default 18000)
  *  SKIP_SHORTS            "false" per includere anche gli Shorts (default: esclusi)
@@ -26,9 +26,9 @@ const STATO_FILE = path.join(ROOT, "data/video-processati.json");
 
 // Canale TecnoDug (@tecnodug). Si può sovrascrivere con la variabile YT_CHANNEL_ID.
 const CHANNEL_ID = process.env.YT_CHANNEL_ID || "UCllKzIpl0jqRaHsGZFwX77Q";
-const AI_ENDPOINT = process.env.AI_ENDPOINT || "https://models.github.ai/inference/chat/completions";
-const AI_MODEL = process.env.AI_MODEL || "openai/gpt-4.1";
-const AI_KEY = process.env.AI_API_KEY || process.env.GITHUB_TOKEN;
+const AI_ENDPOINT = process.env.AI_ENDPOINT || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+const AI_MODEL = process.env.AI_MODEL || "gemini-2.5-flash";
+const AI_KEY = process.env.AI_API_KEY;
 const MAX_PER_RUN = Number(process.env.MAX_ARTICOLI_PER_RUN || 2);
 const MAX_TRANSCRIPT_CHARS = Number(process.env.MAX_TRANSCRIPT_CHARS || 18000);
 const SKIP_SHORTS = process.env.SKIP_SHORTS !== "false";
@@ -201,7 +201,10 @@ async function scriviArticolo(video, art) {
 // ---------- main ----------
 async function main() {
   if (!CHANNEL_ID) throw new Error("Imposta YT_CHANNEL_ID (Settings > Secrets and variables > Actions > Variables).");
-  if (!AI_KEY) throw new Error("Manca la chiave AI: AI_API_KEY oppure GITHUB_TOKEN.");
+  if (!AI_KEY) {
+    console.log("⚠ Manca il secret AI_API_KEY (chiave Gemini gratuita): nessun articolo generato. Vedi README.");
+    return;
+  }
 
   await fs.mkdir(ARTICOLI_DIR, { recursive: true });
   const stato = JSON.parse(await fs.readFile(STATO_FILE, "utf8").catch(() => '{"processati":[]}'));

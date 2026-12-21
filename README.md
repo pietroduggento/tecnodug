@@ -4,7 +4,7 @@ Ogni ora GitHub Actions controlla il canale YouTube. Se trova un video nuovo leg
 
 ```
 YouTube RSS ──► GitHub Actions (ogni ora) ──► trascrizione / descrizione
-                                          ──► AI gratuita (GitHub Models)
+                                          ──► AI gratuita (Google Gemini)
                                           ──► src/content/articoli/<slug>.md  (commit automatico)
                                           ──► astro build ──► GitHub Pages
 ```
@@ -13,7 +13,7 @@ YouTube RSS ──► GitHub Actions (ogni ora) ──► trascrizione / descriz
 | --- | --- | --- |
 | Rilevamento video | Feed RSS pubblico di YouTube | gratis, nessuna chiave |
 | Automazione | GitHub Actions | gratis (repo pubblico: illimitato) |
-| AI | GitHub Models (`openai/gpt-4.1`) | gratis con limiti giornalieri |
+| AI | Google Gemini (`gemini-2.5-flash`), piano gratuito | gratis con limiti giornalieri |
 | Sito | Astro (statico) | gratis |
 | Hosting | GitHub Pages | gratis |
 
@@ -44,14 +44,18 @@ Se non vuoi l'articolo per un video, aggiungi il suo ID in `data/video-processat
 - Stile di scrittura dell'AI: `SYSTEM_PROMPT` in `scripts/genera-articoli.mjs`.
 - Correggere un articolo: modifica il file `.md` in `src/content/articoli/` e fai commit; il sito si aggiorna da solo.
 
-## Alternativa AI: Google Gemini (sempre gratis)
+## Chiave AI: Google Gemini (gratis)
 
-GitHub Models ha limiti per richiesta piuttosto stretti, per cui le trascrizioni lunghe vengono accorciate. Con il piano gratuito di Gemini i limiti sono più ampi:
+Senza chiave il sito viene pubblicato lo stesso, ma non nascono articoli nuovi.
 
-1. Crea una chiave su https://aistudio.google.com/apikey.
-2. **Secrets** → `AI_API_KEY` = la chiave.
-3. **Variables** → `AI_ENDPOINT` = `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`,
-   `AI_MODEL` = `gemini-2.5-flash`, `MAX_TRANSCRIPT_CHARS` = `60000`.
+1. Crea una chiave gratuita su https://aistudio.google.com/apikey.
+2. Salvala nel repository come secret `AI_API_KEY`: **Settings → Secrets and variables → Actions → New repository secret**, oppure da terminale:
+   ```powershell
+   gh secret set AI_API_KEY -R TUO-UTENTE/tecnodug
+   ```
+3. Facoltativo: con le **Variables** `AI_ENDPOINT` e `AI_MODEL` puoi usare un altro servizio compatibile OpenAI.
+
+Nota: GitHub Models, previsto all'inizio, non risponde più (il servizio è stato chiuso).
 
 Nota: nel piano gratuito Google può usare i contenuti inviati per migliorare i suoi modelli. Qui si tratta di trascrizioni di video già pubblici.
 

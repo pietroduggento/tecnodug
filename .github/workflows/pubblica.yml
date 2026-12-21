@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write   # per salvare i nuovi articoli nel repository
-  models: read      # per usare GitHub Models (AI gratuita)
   pages: write      # per pubblicare su GitHub Pages
   id-token: write
 
@@ -35,10 +34,11 @@ jobs:
 
       - name: Genera articoli dai nuovi video
         id: genera
+        # se l'AI non risponde, il sito viene comunque pubblicato con gli articoli esistenti
+        continue-on-error: true
         env:
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Facoltativo: per usare Gemini (gratis) al posto di GitHub Models
+          # Chiave gratuita di Google Gemini (Settings > Secrets and variables > Actions)
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_ENDPOINT: ${{ vars.AI_ENDPOINT }}
           AI_MODEL: ${{ vars.AI_MODEL }}
