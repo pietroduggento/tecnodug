@@ -142,21 +142,32 @@ Rispondi SOLO con un oggetto JSON con questi campi:
   Non ripetere il titolo come H1 e non incorporare il video.`;
 }
 
+const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function generaArticolo(video, fonte, testo) {
-  const res = await fetch(AI_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${AI_KEY}` },
-    body: JSON.stringify({
-      model: AI_MODEL,
-      temperature: 0.6,
-      response_format: { type: "json_object" },
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: promptUtente(video, fonte, testo) },
-      ],
-    }),
+  const richiesta = JSON.stringify({
+    model: AI_MODEL,
+    temperature: 0.6,
+    response_format: { type: "json_object" },
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: promptUtente(video, fonte, testo) },
+    ],
   });
-  const bodyText = await res.text();
+  // Servizio sovraccarico (503) o troppe richieste (429): riprova con pause crescenti.
+  const pause = [20_000, 60_000, 120_000];
+  let res, bodyText;
+  for (let tentativo = 0; ; tentativo++) {
+    res = await fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${AI_KEY}` },
+      body: richiesta,
+    });
+    bodyText = await res.text();
+    if (![429, 500, 503].includes(res.status) || tentativo >= pause.length) break;
+    console.log(`  … AI occupata (HTTP ${res.status}), nuovo tentativo tra ${pause[tentativo] / 1000}s`);
+    await attendi(pause[tentativo]);
+  }
   if (!res.ok) throw new Error(`AI HTTP ${res.status}: ${bodyText.slice(0, 400)}`);
   let data;
   try { data = JSON.parse(bodyText); }
