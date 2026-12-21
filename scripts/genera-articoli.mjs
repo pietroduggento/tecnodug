@@ -27,7 +27,7 @@ const STATO_FILE = path.join(ROOT, "data/video-processati.json");
 // Canale TecnoDug (@tecnodug). Si può sovrascrivere con la variabile YT_CHANNEL_ID.
 const CHANNEL_ID = process.env.YT_CHANNEL_ID || "UCllKzIpl0jqRaHsGZFwX77Q";
 const AI_ENDPOINT = process.env.AI_ENDPOINT || "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
-const AI_MODEL = process.env.AI_MODEL || "gemini-2.5-flash";
+const AI_MODEL = process.env.AI_MODEL || "gemini-3.5-flash-lite";
 const AI_KEY = process.env.AI_API_KEY;
 const MAX_PER_RUN = Number(process.env.MAX_ARTICOLI_PER_RUN || 2);
 const MAX_TRANSCRIPT_CHARS = Number(process.env.MAX_TRANSCRIPT_CHARS || 18000);

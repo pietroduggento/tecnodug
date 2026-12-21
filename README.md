@@ -13,7 +13,7 @@ YouTube RSS ──► GitHub Actions (ogni ora) ──► trascrizione / descriz
 | --- | --- | --- |
 | Rilevamento video | Feed RSS pubblico di YouTube | gratis, nessuna chiave |
 | Automazione | GitHub Actions | gratis (repo pubblico: illimitato) |
-| AI | Google Gemini (`gemini-2.5-flash`), piano gratuito | gratis con limiti giornalieri |
+| AI | Google Gemini (`gemini-3.5-flash-lite`), piano gratuito | gratis con limiti giornalieri |
 | Sito | Astro (statico) | gratis |
 | Hosting | GitHub Pages | gratis |
 
