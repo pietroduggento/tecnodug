@@ -39,7 +39,7 @@ Se non vuoi l'articolo per un video, aggiungi il suo ID in `data/video-processat
 
 ## Logo
 
-Il logo del sito è l'immagine del profilo del canale YouTube. A ogni esecuzione `scripts/aggiorna-logo.mjs` la confronta con quella salvata: se è cambiata aggiorna `public/logo.jpg` e `public/logo-grande.jpg` e ripubblica il sito. Da terminale: `npm run logo`.
+Il logo del sito è l'immagine del profilo del canale YouTube. A ogni esecuzione `scripts/aggiorna-logo.mjs` la confronta con quella salvata: se è cambiata la scarica, ritaglia lo sfondo (`public/logo.png`, trasparente), aggiorna `public/logo-grande.jpg` e ripubblica il sito. Il ritaglio funziona quando il disegno sta su uno sfondo di colore uniforme; altrimenti viene usata l'immagine intera. Da terminale: `npm run logo`.
 
 ## Personalizzare
 

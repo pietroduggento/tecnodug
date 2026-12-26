@@ -33,7 +33,7 @@ export function slugify(text: string): string {
 }
 
 // Logo del canale YouTube, aggiornato da scripts/aggiorna-logo.mjs.
-export const logoUrl = (file: "logo.jpg" | "logo-grande.jpg" = "logo.jpg") =>
+export const logoUrl = (file: "logo.png" | "logo-grande.jpg" = "logo.png") =>
   `${url(file)}?v=${logo.versione}`;
 
 // Prefissa i link con il "base" (necessario su GitHub Pages senza dominio).
