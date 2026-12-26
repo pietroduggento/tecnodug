@@ -1,4 +1,4 @@
-# TecnoDug · controlla i nuovi video, genera gli articoli e pubblica il sito su GitHub Pages.
+# TecnoDug · controlla nuovi video e logo del canale, genera gli articoli e pubblica il sito su GitHub Pages.
 name: Nuovi video → articoli → sito
 
 on:
@@ -45,14 +45,21 @@ jobs:
           MAX_TRANSCRIPT_CHARS: ${{ vars.MAX_TRANSCRIPT_CHARS }}
         run: npm run genera
 
-      - name: Salva i nuovi articoli nel repository
+      - name: Aggiorna il logo dal canale YouTube
+        # se YouTube non risponde, resta il logo attuale
+        continue-on-error: true
+        env:
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+        run: npm run logo
+
+      - name: Salva articoli e logo nel repository
         id: commit
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "tecnodug-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add src/content/articoli data
-            git commit -m "Nuovo articolo dai video YouTube"
+            git add src/content/articoli data public
+            git commit -m "Aggiornamento automatico dal canale YouTube"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else

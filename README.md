@@ -37,6 +37,10 @@ Gli Shorts vengono saltati.
 Il feed RSS di YouTube contiene solo gli **ultimi 15 video**. Al primo avvio la pipeline elabora 2 video per esecuzione (ogni ora), partendo dal più vecchio, finché li ha fatti tutti. Poi segue i video nuovi man mano che li pubblichi.
 Se non vuoi l'articolo per un video, aggiungi il suo ID in `data/video-processati.json`.
 
+## Logo
+
+Il logo del sito è l'immagine del profilo del canale YouTube. A ogni esecuzione `scripts/aggiorna-logo.mjs` la confronta con quella salvata: se è cambiata aggiorna `public/logo.jpg` e `public/logo-grande.jpg` e ripubblica il sito. Da terminale: `npm run logo`.
+
 ## Personalizzare
 
 - Nome, slogan, link del canale e categorie: `src/config.ts` (le categorie vanno aggiornate anche in `scripts/genera-articoli.mjs`).

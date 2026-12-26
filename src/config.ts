@@ -1,3 +1,5 @@
+import logo from "../data/logo.json";
+
 // Impostazioni del sito: modifica qui nome, canale e categorie.
 export const SITE = {
   name: "TecnoDug",
@@ -29,6 +31,10 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }
+
+// Logo del canale YouTube, aggiornato da scripts/aggiorna-logo.mjs.
+export const logoUrl = (file: "logo.jpg" | "logo-grande.jpg" = "logo.jpg") =>
+  `${url(file)}?v=${logo.versione}`;
 
 // Prefissa i link con il "base" (necessario su GitHub Pages senza dominio).
 export function url(path = ""): string {

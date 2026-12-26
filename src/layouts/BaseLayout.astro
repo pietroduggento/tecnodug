@@ -4,7 +4,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import { SITE, url } from "../config";
+import { SITE, url, logoUrl } from "../config";
 
 interface Props {
   title?: string;
@@ -26,7 +26,8 @@ const {
 
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = image; // gli articoli usano la miniatura del video
+// gli articoli usano la miniatura del video, le altre pagine il logo
+const ogImage = image ?? new URL(logoUrl("logo-grande.jpg"), Astro.site).href;
 ---
 
 <!doctype html>
@@ -38,7 +39,8 @@ const ogImage = image; // gli articoli usano la miniatura del video
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#07090d" />
-    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <link rel="icon" type="image/jpeg" href={logoUrl()} />
+    <link rel="apple-touch-icon" href={logoUrl()} />
     <link rel="sitemap" href={url("sitemap-index.xml")} />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url("rss.xml")} />
 
@@ -48,13 +50,13 @@ const ogImage = image; // gli articoli usano la miniatura del video
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="it_IT" />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Miniature YouTube: connessione anticipata -->
     <link rel="preconnect" href="https://i.ytimg.com" />

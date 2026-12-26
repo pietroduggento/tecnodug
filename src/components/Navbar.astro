@@ -1,5 +1,5 @@
 ---
-import { SITE, url } from "../config";
+import { SITE, url, logoUrl } from "../config";
 const path = Astro.url.pathname;
 const links = [
   { href: url(""), label: "Home" },
@@ -10,7 +10,7 @@ const links = [
 <header class="nav">
   <div class="container nav-inner">
     <a href={url("")} class="logo" aria-label={`${SITE.name} — home`}>
-      <span class="logo-mark">&gt;_</span>
+      <img class="logo-mark" src={logoUrl()} alt="" width="40" height="40" />
       <span>Tecno<span class="accent">Dug</span></span>
     </a>
     <nav aria-label="Principale">
@@ -40,8 +40,8 @@ const links = [
   .logo { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 700; font-size: 1.15rem; }
   .logo:hover { text-decoration: none; }
   .logo-mark {
-    font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent);
-    border: 1px solid rgba(34, 211, 238, 0.4); border-radius: 6px; padding: 0.1rem 0.4rem;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.4);
     box-shadow: 0 0 12px var(--accent-glow);
   }
   .accent { color: var(--accent); }
