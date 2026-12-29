@@ -43,7 +43,7 @@ Il logo del sito è l'immagine del profilo del canale YouTube. A ogni esecuzione
 
 ## Google
 
-La sitemap è su `.../tecnodug/sitemap-index.xml`. Per la verifica in Search Console usa la proprietà "Prefisso URL" con il metodo "Tag HTML" e incolla il codice in `googleVerification` dentro `src/config.ts`.
+La sitemap è su `.../tecnodug/sitemap-index.xml`. La proprietà di Search Console ("Prefisso URL") è verificata dal file `public/google84195d740561c84a.html`: non va cancellato, altrimenti la verifica decade. In alternativa si può usare il "Tag HTML", con il codice in `googleVerification` dentro `src/config.ts`.
 
 ## Personalizzare
 
