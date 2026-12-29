@@ -10,7 +10,7 @@ export const SITE = {
   youtubeChannelId: "UCllKzIpl0jqRaHsGZFwX77Q", // canale TecnoDug
   lang: "it",
   // Codice di Google Search Console (metodo "Tag HTML"): solo il valore di content="...". Non è segreto.
-  googleVerification: "",
+  googleVerification: "6jn1FR8ugahmW__UJFDsmKkGRu_2QZhJHErzvkVvKvI",
 };
 
 // Le categorie ammesse: l'AI sceglie sempre una di queste.
