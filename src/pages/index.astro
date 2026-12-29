@@ -2,18 +2,45 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ArticleGrid from "../components/ArticleGrid.astro";
 import { getPosts } from "../lib/posts";
-import { SITE, url } from "../config";
+import { SITE, url, logoUrl } from "../config";
 
 const posts = await getPosts();
 const [featured, ...rest] = posts;
+
+// Dice a Google che "TecnoDug" è questo sito e che è collegato al canale YouTube.
+const home = new URL(url(""), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${home}#website`,
+      url: home,
+      name: SITE.name,
+      alternateName: ["Tecno Dug", "tecnodug"],
+      description: SITE.description,
+      inLanguage: SITE.lang,
+      publisher: { "@id": `${home}#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${home}#organization`,
+      name: SITE.name,
+      url: home,
+      logo: new URL(logoUrl("logo-grande.jpg"), Astro.site).href,
+      sameAs: [SITE.youtubeUrl, `https://www.youtube.com/channel/${SITE.youtubeChannelId}`],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   image={featured ? `https://i.ytimg.com/vi/${featured.data.youtubeId}/hqdefault.jpg` : undefined}
+  jsonLd={jsonLd}
 >
   <section class="container hero">
     <p class="mono kicker"><span class="dot"></span> nuovo ogni volta che esce un video</p>
-    <h1>Tecnologia <span class="grad">spiegata chiara</span>.</h1>
+    <h1>TecnoDug: tecnologia <span class="grad">spiegata chiara</span>.</h1>
     <p class="lead">{SITE.description}</p>
   </section>
 

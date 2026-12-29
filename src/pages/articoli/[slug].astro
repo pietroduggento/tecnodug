@@ -5,7 +5,7 @@ import YouTubeEmbed from "../../components/YouTubeEmbed.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getPosts } from "../../lib/posts";
-import { SITE, url, slugify } from "../../config";
+import { SITE, url, slugify, logoUrl } from "../../config";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -28,7 +28,12 @@ const jsonLd = {
   datePublished: date.toISOString(),
   image: thumb,
   author: { "@type": "Organization", name: SITE.name, url: SITE.youtubeUrl },
-  publisher: { "@type": "Organization", name: SITE.name },
+  publisher: {
+    "@type": "Organization",
+    name: SITE.name,
+    url: new URL(url(""), Astro.site).href,
+    logo: new URL(logoUrl("logo-grande.jpg"), Astro.site).href,
+  },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   video: {
     "@type": "VideoObject",

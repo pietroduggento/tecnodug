@@ -24,7 +24,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // gli articoli usano la miniatura del video, le altre pagine il logo
 const ogImage = image ?? new URL(logoUrl("logo-grande.jpg"), Astro.site).href;
@@ -38,6 +38,8 @@ const ogImage = image ?? new URL(logoUrl("logo-grande.jpg"), Astro.site).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
     <meta name="theme-color" content="#07090d" />
     <link rel="icon" type="image/png" href={logoUrl()} />
     <link rel="apple-touch-icon" href={logoUrl("logo-grande.jpg")} />

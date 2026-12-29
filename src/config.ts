@@ -3,12 +3,14 @@ import logo from "../data/logo.json";
 // Impostazioni del sito: modifica qui nome, canale e categorie.
 export const SITE = {
   name: "TecnoDug",
-  tagline: "Tecnologia spiegata chiara, video dopo video.",
+  tagline: "guide e tutorial tech dal canale YouTube",
   description:
-    "Recensioni, guide e approfondimenti tech dal canale YouTube TecnoDug, trasformati in articoli completi.",
+    "TecnoDug è il sito del canale YouTube TecnoDug: guide e tutorial su Windows, smartphone, programmi e hardware, spiegati passo passo in italiano.",
   youtubeUrl: "https://www.youtube.com/@tecnodug",
   youtubeChannelId: "UCllKzIpl0jqRaHsGZFwX77Q", // canale TecnoDug
   lang: "it",
+  // Codice di Google Search Console (metodo "Tag HTML"): solo il valore di content="...". Non è segreto.
+  googleVerification: "",
 };
 
 // Le categorie ammesse: l'AI sceglie sempre una di queste.

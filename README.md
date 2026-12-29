@@ -41,6 +41,10 @@ Se non vuoi l'articolo per un video, aggiungi il suo ID in `data/video-processat
 
 Il logo del sito è l'immagine del profilo del canale YouTube. A ogni esecuzione `scripts/aggiorna-logo.mjs` la confronta con quella salvata: se è cambiata la scarica, ritaglia lo sfondo (`public/logo.png`, trasparente), aggiorna `public/logo-grande.jpg` e ripubblica il sito. Il ritaglio funziona quando il disegno sta su uno sfondo di colore uniforme; altrimenti viene usata l'immagine intera. Da terminale: `npm run logo`.
 
+## Google
+
+La sitemap è su `.../tecnodug/sitemap-index.xml`. Per la verifica in Search Console usa la proprietà "Prefisso URL" con il metodo "Tag HTML" e incolla il codice in `googleVerification` dentro `src/config.ts`.
+
 ## Personalizzare
 
 - Nome, slogan, link del canale e categorie: `src/config.ts` (le categorie vanno aggiornate anche in `scripts/genera-articoli.mjs`).
